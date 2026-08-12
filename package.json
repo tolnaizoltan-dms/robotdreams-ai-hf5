@@ -1,0 +1,25 @@
+{
+  "name": "plantbase-customer-widget",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HF5 — Plantbase customer-facing web chat-widget a HF1 agentre építve (askAgent + runSql + gondozási RAG + eszkaláció).",
+  "scripts": {
+    "seed": "tsx scripts/seed.ts",
+    "dev": "tsx watch apps/customer-widget/src/server.ts",
+    "start": "tsx apps/customer-widget/src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "care:test": "tsx scripts/care-smoke.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.110.0",
+    "dotenv": "^16.4.5",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plantbase — webshop</title>
+    <link rel="stylesheet" href="/widget.css" />
+  </head>
+  <body>
+    <!-- ===== Webshop mock (a "bejárat" kontextusa — hogy valós vásárlói élményt imitáljon) ===== -->
+    <header class="shop-header">
+      <div class="shop-header__inner">
+        <div class="brand">🌿 Plantbase</div>
+        <nav class="shop-nav">
+          <a href="#">Szobanövények</a>
+          <a href="#">Pozsgások</a>
+          <a href="#">Fűszerek</a>
+          <a href="#">Akciók</a>
+        </nav>
+        <div class="shop-cart">🛒 Kosár</div>
+      </div>
+    </header>
+
+    <main class="shop-main">
+      <section class="hero">
+        <h1>Találd meg a lakásodba illő növényt</h1>
+        <p>Nem tudod, melyik növény való a szobádba, vagy hogyan gondozd? Kérdezd a jobb alsó
+          sarokban lévő zöld asszisztenst — 0–24, forrásmegjelöléssel válaszol.</p>
+      </section>
+
+      <section class="grid" aria-label="Kiemelt termékek (illusztráció)">
+        <article class="card"><div class="card__img">🪴</div><h3>Anyósnyelv</h3><p>Alacsony fény · ritka öntözés</p><span class="price">4 900 Ft</span></article>
+        <article class="card"><div class="card__img">🌿</div><h3>Aranyos pothos</h3><p>Szinte elpusztíthatatlan</p><span class="price">3 200 Ft</span></article>
+        <article class="card"><div class="card__img">🌵</div><h3>Aranylabda kaktusz</h3><p>Direkt nap · kevés víz</p><span class="price">3 500 Ft</span></article>
+        <article class="card"><div class="card__img">🍋</div><h3>Citromfa</h3><p>Termő, dézsás citrus</p><span class="price">9 900 Ft</span></article>
+      </section>
+    </main>
+
+    <!-- ===== Chat-widget (a beágyazott bejárat a meglévő agenthez) ===== -->
+    <button id="pb-launcher" class="pb-launcher" aria-label="Növény-asszisztens megnyitása">
+      <span class="pb-launcher__icon">🌿</span>
+      <span class="pb-launcher__label">Növény-asszisztens</span>
+    </button>
+
+    <section id="pb-widget" class="pb-widget" hidden aria-live="polite">
+      <div class="pb-widget__header">
+        <div class="pb-widget__title">🌿 Plantbase asszisztens</div>
+        <button id="pb-close" class="pb-widget__close" aria-label="Bezárás">×</button>
+      </div>
+      <div id="pb-messages" class="pb-messages"></div>
+      <form id="pb-form" class="pb-input">
+        <input
+          id="pb-text"
+          type="text"
+          autocomplete="off"
+          placeholder="Írd be a kérdésed…"
+          aria-label="Üzenet"
+        />
+        <button type="submit" aria-label="Küldés">Küldés</button>
+      </form>
+    </section>
+
+    <script src="/widget.js"></script>
+  </body>
+</html>

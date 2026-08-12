@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: plantbase
+      POSTGRES_USER: plantbase
+      POSTGRES_PASSWORD: plantbase
+    ports:
+      # 5435 — hogy ne ütközzön a HF1 (5434) és a HF3 (5432) DB-jével
+      - '5435:5432'
+    volumes:
+      - hf5_pgdata:/var/lib/postgresql/data
+      # A séma + a read-only szerep egyszer, az üres data dir első indításakor jön létre.
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U plantbase -d plantbase']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  hf5_pgdata:
